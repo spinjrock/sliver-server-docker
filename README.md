@@ -1,8 +1,14 @@
 # Sliver Server Container by Spinjrock
 
+## Building
+Nothing facy, just run
+```
+podman build -t <preferred-name> -f Dockerfile
+# Optionally to export to a tarball
+podman save <preferred-name> -o <preferred-name>.tar
+```
+
 ## Setup
-Build the container with `podman build . -t sliver-server:latest`
-Start the container with
 ```
 podman run -d
   --network host \
@@ -13,23 +19,13 @@ podman run -d
 # to allow the file contexts to work correctly. IE -v ./sliver-home:/root/.sliver:z
 ```
 ## Generating Operator Files
-Operator files can be generated, and places in the /root/.sliver/operators
-directory, this allows you to get them out of the container. From there,
-distribute them however you would prefer. The shares volumes is my preferred
-way. It maps to my internal distribution tools.
+The directory mounted to /public can be an easy way to get files in and out
+of the container.
 
 ## Networking
 This container is recommended to use with host networking. I don't really like
 host networking either. But, considering the dynamic nature of listeners that
 sliver starts and stops. It's most usable this way.
-
-## Building
-Nothing facy, just run
-```
-podman build -t <preferred-name> -f Dockerfile
-# Optionally to export to a tarball
-podman save <preferred-name> -o <preferred-name>.tar
-```
 
 ## Getting configs
 You'll need to call the sliver server binary from the container. For example you could do this
