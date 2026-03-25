@@ -18,7 +18,7 @@ podman run -d
 # Note: On SELinux systems, don't forget to add :z to the volumes
 # to allow the file contexts to work correctly. IE -v ./sliver-home:/root/.sliver:z
 ```
-## Generating Operator Files
+## Generating Files
 The directory mounted to /public can be an easy way to get files in and out
 of the container.
 
